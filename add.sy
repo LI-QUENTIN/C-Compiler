@@ -1,0 +1,69 @@
+.globl div
+div:
+    addi sp, sp, -8
+    sw ra, 0(sp)
+    sw fp, 4(sp)
+    addi fp, sp, 8
+    mv t0, a0
+    mv t1, a1
+    mv t1, t0
+    mv t2, t1
+    div t0, t1, t2
+    mv a0, t0
+    j div.ret
+div.ret:
+    lw ra, 0(sp)
+    lw fp, 4(sp)
+    addi sp, sp, 8
+    ret
+.globl div_inv
+div_inv:
+    addi sp, sp, -8
+    sw ra, 0(sp)
+    sw fp, 4(sp)
+    addi fp, sp, 8
+    mv t0, a0
+    mv t1, a1
+    mv t4, t1
+    mv t5, t0
+    div t3, t4, t5
+    mv a0, t3
+    j div_inv.ret
+div_inv.ret:
+    lw ra, 0(sp)
+    lw fp, 4(sp)
+    addi sp, sp, 8
+    ret
+.globl main
+main:
+    addi sp, sp, -8
+    sw ra, 0(sp)
+    sw fp, 4(sp)
+    addi fp, sp, 8
+    call read
+    mv t6, a0
+    mv t0, t6
+    call read
+    mv t1, a0
+    mv t2, t1
+    mv t3, t0
+    mv t4, t2
+    mv t5, t0
+    mv a0, t4
+    mv a1, t5
+    call div_inv
+    mv t6, a0
+    mv a0, t3
+    mv a1, t6
+    call div
+    mv s2, a0
+    mv a0, s2
+    call write
+    li s3, 0
+    mv a0, s3
+    j main.ret
+main.ret:
+    lw ra, 0(sp)
+    lw fp, 4(sp)
+    addi sp, sp, 8
+    ret
